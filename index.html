@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroDrone Pro — Autonomous Farm Intelligence</title>
+<meta name="description" content="AgroDrone Pro scans, diagnoses and treats your fields on its own — disease detection, weed identification and soil analysis, entirely offline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="wrap nav__row">
+    <a class="nav__brand" href="#top">
+      <svg viewBox="0 0 40 40" class="nav__mark" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M20 8 L20 32 M8 20 L32 20" stroke="currentColor" stroke-width="2"/>
+        <circle cx="20" cy="20" r="5" fill="currentColor"/>
+      </svg>
+      <span>AGRODRONE <em>PRO</em></span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#team">Team</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="nav__burger" id="navBurger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero__rows" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="dot dot--live"></span>Autonomous Field Operations</p>
+        <h1 class="hero__title">It scans every&nbsp;row.<br>It treats what&nbsp;matters.<br><span class="ink-leaf">Offline, start to finish.</span></h1>
+        <p class="hero__desc">AgroDrone Pro is an autonomous agricultural drone that maps your farm, flies its own scanning routes, and reads every leaf, weed and soil sample with onboard AI — no signal, no cloud, no gaps in coverage. Spot a problem and send it back out to spray exactly where it's needed.</p>
+        <div class="hero__cta">
+          <a href="#how" class="btn btn--primary">See how it flies</a>
+          <a href="#features" class="btn btn--ghost">Explore features</a>
+        </div>
+        <ul class="hero__stats">
+          <li><span class="hero__stat-num">100%</span><span class="hero__stat-label">Offline operation</span></li>
+          <li><span class="hero__stat-num">3</span><span class="hero__stat-label">Onboard AI models</span></li>
+          <li><span class="hero__stat-num">1</span><span class="hero__stat-label">App to map, scan &amp; spray</span></li>
+        </ul>
+      </div>
+
+      <div class="hero__stage">
+        <div class="scanframe" id="scanFrame">
+          <span class="scanframe__corner scanframe__corner--tl"></span>
+          <span class="scanframe__corner scanframe__corner--tr"></span>
+          <span class="scanframe__corner scanframe__corner--bl"></span>
+          <span class="scanframe__corner scanframe__corner--br"></span>
+          <div class="scanframe__hud">
+            <span>REC</span>
+            <span class="hud-blink">●</span>
+            <span id="hudClock">04:12</span>
+          </div>
+          <div class="scanframe__sweep"></div>
+
+          <!-- Drone illustration -->
+          <svg class="drone-svg" viewBox="0 0 480 420" role="img" aria-label="Illustration of the AgroDrone Pro quadcopter">
+            <ellipse cx="240" cy="360" rx="150" ry="16" class="drone-shadow"/>
+
+            <!-- flight path -->
+            <path class="drone-flightpath" d="M40 320 C 140 250, 160 150, 260 120 S 420 90, 440 40" fill="none"/>
+
+            <!-- legs -->
+            <path d="M180 250 L150 300 M300 250 L330 300" class="drone-line"/>
+
+            <!-- arms -->
+            <g class="drone-arm">
+              <path d="M240 210 L120 140" class="drone-line"/>
+              <path d="M240 210 L360 140" class="drone-line"/>
+              <path d="M240 230 L120 300" class="drone-line"/>
+              <path d="M240 230 L360 300" class="drone-line"/>
+            </g>
+
+            <!-- rotors -->
+            <g class="rotor rotor--1" style="transform-origin:120px 140px;">
+              <circle cx="120" cy="140" r="34" class="rotor-ring"/>
+              <path d="M90 140 H150 M120 110 V170" class="rotor-blade"/>
+            </g>
+            <g class="rotor rotor--2" style="transform-origin:360px 140px;">
+              <circle cx="360" cy="140" r="34" class="rotor-ring"/>
+              <path d="M330 140 H390 M360 110 V170" class="rotor-blade"/>
+            </g>
+            <g class="rotor rotor--3" style="transform-origin:120px 300px;">
+              <circle cx="120" cy="300" r="34" class="rotor-ring"/>
+              <path d="M90 300 H150 M120 270 V330" class="rotor-blade"/>
+            </g>
+            <g class="rotor rotor--4" style="transform-origin:360px 300px;">
+              <circle cx="360" cy="300" r="34" class="rotor-ring"/>
+              <path d="M330 300 H390 M360 270 V330" class="rotor-blade"/>
+            </g>
+
+            <!-- body -->
+            <rect x="185" y="185" width="110" height="70" rx="20" class="drone-body"/>
+            <rect x="205" y="255" width="70" height="34" rx="10" class="drone-tank"/>
+            <circle cx="240" cy="180" r="12" class="drone-lens"/>
+            <circle cx="240" cy="180" r="4" class="drone-lens-dot"/>
+
+            <!-- spray -->
+            <g class="drone-spray">
+              <path d="M225 292 q-14 20 -26 34" class="spray-drop"/>
+              <path d="M240 296 q0 24 0 40" class="spray-drop"/>
+              <path d="M255 292 q14 20 26 34" class="spray-drop"/>
+            </g>
+          </svg>
+
+          <div class="scanframe__tag scanframe__tag--leaf">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M5 19c8-1 13-6 14-14-8 1-13 6-14 14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 18c3-3 6-6 12-12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            Leaf health — normal
+          </div>
+          <div class="scanframe__tag scanframe__tag--flag">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M12 2v20M12 3h7l-2 3 2 3h-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            Weed cluster flagged — B4
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= MARQUEE / TICKER ================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>DISEASE DETECTION</span><span class="ticker__sep">✦</span>
+      <span>WEED IDENTIFICATION</span><span class="ticker__sep">✦</span>
+      <span>SOIL ANALYSIS</span><span class="ticker__sep">✦</span>
+      <span>AUTONOMOUS SPRAYING</span><span class="ticker__sep">✦</span>
+      <span>SELF REFILLING</span><span class="ticker__sep">✦</span>
+      <span>ZERO CONNECTIVITY REQUIRED</span><span class="ticker__sep">✦</span>
+      <span>DISEASE DETECTION</span><span class="ticker__sep">✦</span>
+      <span>WEED IDENTIFICATION</span><span class="ticker__sep">✦</span>
+      <span>SOIL ANALYSIS</span><span class="ticker__sep">✦</span>
+      <span>AUTONOMOUS SPRAYING</span><span class="ticker__sep">✦</span>
+      <span>SELF REFILLING</span><span class="ticker__sep">✦</span>
+      <span>ZERO CONNECTIVITY REQUIRED</span><span class="ticker__sep">✦</span>
+    </div>
+  </div>
+
+  <!-- ================= FIELD GALLERY ================= -->
+  <section class="section gallery">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--dark">Out in the field</p>
+      <h2 class="section__title">Same drone, real farmland.</h2>
+
+      <div class="gallery__grid">
+        <figure class="gallery__item gallery__item--wide reveal">
+          <span class="gallery__corner gallery__corner--tl"></span>
+          <span class="gallery__corner gallery__corner--br"></span>
+          <img src="images/field-aerial-south-africa.jpg" alt="Aerial view of crop fields and farmland in Zithulele, South Africa" loading="lazy">
+          <figcaption>Crop fields, Zithulele — South Africa</figcaption>
+        </figure>
+
+        <figure class="gallery__item reveal">
+          <span class="gallery__corner gallery__corner--tl"></span>
+          <span class="gallery__corner gallery__corner--br"></span>
+          <img src="images/drone-scanning-field.jpg" alt="A drone flying its scanning route above an open farm field" loading="lazy">
+          <figcaption>Autonomous scan in progress</figcaption>
+        </figure>
+
+        <figure class="gallery__item reveal">
+          <span class="gallery__corner gallery__corner--tl"></span>
+          <span class="gallery__corner gallery__corner--br"></span>
+          <img src="images/drone-closeup.jpg" alt="Close-up of a quadcopter agricultural drone" loading="lazy">
+          <figcaption>AgroDrone Pro hardware</figcaption>
+        </figure>
+
+        <figure class="gallery__item gallery__item--wide reveal">
+          <span class="gallery__corner gallery__corner--tl"></span>
+          <span class="gallery__corner gallery__corner--br"></span>
+          <img src="images/field-rows-aerial.jpg" alt="Aerial view of rows in a cultivated farm field" loading="lazy">
+          <figcaption>Row-by-row coverage</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--dark">How it works</p>
+      <h2 class="section__title">One app. One flight plan.<br>Four jobs done without you.</h2>
+
+      <div class="steps">
+        <div class="step reveal">
+          <span class="step__no">01</span>
+          <div class="step__icon">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3V7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 4v13M15 7v13" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <h3>Map the farm</h3>
+          <p>Draw your field boundaries in the mobile app. No survey equipment, no internet — the boundary and every waypoint are stored on the device.</p>
+        </div>
+
+        <div class="step reveal">
+          <span class="step__no">02</span>
+          <div class="step__icon">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <h3>Send the scan command</h3>
+          <p>Tap once. AgroDrone Pro launches, flies the mapped route on its own, and covers every row on battery and timing it plans itself.</p>
+        </div>
+
+        <div class="step reveal">
+          <span class="step__no">03</span>
+          <div class="step__icon">
+            <svg viewBox="0 0 24 24" class="icon"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18M8 14h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Read the results</h3>
+          <p>Back on the ground, open the app to see disease hotspots, weed clusters and soil readings laid over your field map, row by row.</p>
+        </div>
+
+        <div class="step reveal">
+          <span class="step__no">04</span>
+          <div class="step__icon">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M7 3h10l1 5H6l1-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 8h12l-1 13H7L6 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l1 5M15 12l-1 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Spray exactly what's flagged</h3>
+          <p>Send AgroDrone Pro back out to treat only the flagged zones. When the tank runs low, it returns to the dock, refills, and finishes the job.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="section section--alt" id="features">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--dark">Features</p>
+      <h2 class="section__title">Built for fields with no signal<br>and no time to lose.</h2>
+
+      <div class="features">
+
+        <article class="feature reveal">
+          <div class="feature__icon">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M12 3a5 5 0 015 5c0 3-2 4-2 7H9c0-3-2-4-2-7a5 5 0 015-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 19h6M10 21h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Fully offline AI</h3>
+          <p>Every model — vision, diagnosis, flight planning — runs on the drone and the app. No cloud round-trip, no signal required, no farm data leaving your hands.</p>
+        </article>
+
+        <article class="feature reveal">
+          <div class="feature__icon">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M5 19c8-1 13-6 14-14-8 1-13 6-14 14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 15l3-3M9 9l.01.01M14 12l.01.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Disease detection</h3>
+          <p>Onboard imaging spots early signs of blight, rust and mildew per plant, plotted precisely on your field map for follow-up.</p>
+        </article>
+
+        <article class="feature reveal">
+          <div class="feature__icon">
+            <svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+          </div>
+          <h3>Weed identification</h3>
+          <p>Tells crop from weed at the leaf level and marks every cluster, so treatment lands only where it's actually needed.</p>
+        </article>
+
+        <article class="feature reveal">
+          <div class="feature__icon">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M3 20h18M5 20V11l4-2 4 2 4-2 2 1v10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20v-5M13 20v-5" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <h3>Soil analysis</h3>
+          <p>Reads moisture, texture and coverage gaps across the field, building a soil map you can act on before it costs you yield.</p>
+        </article>
+
+        <article class="feature reveal">
+          <div class="feature__icon">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M4 12c2-6 6-9 8-9s6 3 8 9c-2 6-6 9-8 9s-6-3-8-9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg>
+          </div>
+          <h3>Autonomous flight</h3>
+          <p>Plans its own route across your mapped boundary, adjusts for wind and battery, and returns to dock without a pilot at the stick.</p>
+        </article>
+
+        <article class="feature reveal">
+          <div class="feature__icon">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M12 2v6M9 6l3 2 3-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 22l1-13h10l1 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 16l2 4M15 16l-2 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Auto spray &amp; refill</h3>
+          <p>Targets flagged zones only, then docks itself to refill the tank and recharge before finishing the pass — no manual handling mid-job.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= APP PREVIEW STRIP ================= -->
+  <section class="section app-strip">
+    <div class="wrap app-strip__grid">
+      <div class="app-strip__copy reveal">
+        <p class="eyebrow">The companion app</p>
+        <h2 class="section__title">Everything the drone knows,<br>in your pocket.</h2>
+        <p class="hero__desc">Map boundaries, launch scans, read results and dispatch spray runs — all from one app that keeps working whether you're in the barn or three fields from the nearest tower.</p>
+        <ul class="check-list">
+          <li><svg viewBox="0 0 24 24" class="icon icon--sm"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Draw field boundaries by hand or GPS walk</li>
+          <li><svg viewBox="0 0 24 24" class="icon icon--sm"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> One-tap scan and spray commands</li>
+          <li><svg viewBox="0 0 24 24" class="icon icon--sm"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Row-by-row results with zero connectivity</li>
+        </ul>
+      </div>
+      <div class="app-strip__stage reveal">
+        <div class="phone">
+          <div class="phone__notch"></div>
+          <div class="phone__screen">
+            <div class="phone__row">
+              <span>Block B — North Field</span>
+              <span class="pill pill--amber">2 flags</span>
+            </div>
+            <div class="phone__map">
+              <svg viewBox="0 0 220 140" class="phone__map-svg">
+                <rect x="4" y="4" width="212" height="132" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.25"/>
+                <path d="M10 20 H210 M10 40 H210 M10 60 H210 M10 80 H210 M10 100 H210 M10 120 H210" stroke="currentColor" stroke-opacity="0.18"/>
+                <path d="M20 10 L60 70 L40 130" fill="none" stroke="currentColor" stroke-dasharray="4 4" stroke-opacity="0.5"/>
+                <circle cx="60" cy="70" r="5" class="phone__flag"/>
+                <circle cx="150" cy="45" r="5" class="phone__flag"/>
+              </svg>
+            </div>
+            <div class="phone__row phone__row--stat"><span>Soil moisture</span><span>Even coverage</span></div>
+            <div class="phone__row phone__row--stat"><span>Battery on return</span><span>41%</span></div>
+            <button class="phone__btn">Dispatch spray run</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TEAM ================= -->
+  <section class="section section--alt" id="team">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--dark">The crew</p>
+      <h2 class="section__title">Six people. One drone<br>that isn't afraid of mud.</h2>
+
+      <div class="team">
+
+        <article class="member reveal">
+          <div class="member__photo member__photo--1">
+            <img src="images/team-1-amara-nwosu.jpg" alt="Portrait of Amara Nwosu" loading="lazy">
+          </div>
+          <h3>Amara Nwosu</h3>
+          <p class="member__role">Founder &amp; CEO</p>
+        </article>
+
+        <article class="member reveal">
+          <div class="member__photo member__photo--2">
+            <img src="images/team-2-daniel-osei.jpg" alt="Portrait of Daniel Osei" loading="lazy">
+          </div>
+          <h3>Daniel Osei</h3>
+          <p class="member__role">Lead Robotics Engineer</p>
+        </article>
+
+        <article class="member reveal">
+          <div class="member__photo member__photo--3">
+            <img src="images/team-3-priya-ramesh.jpg" alt="Portrait of Priya Ramesh" loading="lazy">
+          </div>
+          <h3>Priya Ramesh</h3>
+          <p class="member__role">Computer Vision Lead</p>
+        </article>
+
+        <article class="member reveal">
+          <div class="member__photo member__photo--4">
+            <img src="images/team-4-thabo-mokoena.jpg" alt="Portrait of Thabo Mokoena" loading="lazy">
+          </div>
+          <h3>Thabo Mokoena</h3>
+          <p class="member__role">Field Agronomist</p>
+        </article>
+
+        <article class="member reveal">
+          <div class="member__photo member__photo--5">
+            <img src="images/team-5-lucia-fernandes.jpg" alt="Portrait of Lucia Fernandes" loading="lazy">
+          </div>
+          <h3>Lucia Fernandes</h3>
+          <p class="member__role">Drone Hardware Engineer</p>
+        </article>
+
+        <article class="member reveal">
+          <div class="member__photo member__photo--6">
+            <img src="images/team-6-kwame-boateng.jpg" alt="Portrait of Kwame Boateng" loading="lazy">
+          </div>
+          <h3>Kwame Boateng</h3>
+          <p class="member__role">Head of Product</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow eyebrow--dark">Questions</p>
+      <h2 class="section__title">Before you ask, we probably already have.</h2>
+
+      <div class="faq">
+
+        <div class="faq__item reveal">
+          <button class="faq__q" aria-expanded="false">
+            <span>Does AgroDrone Pro really work with no internet connection at all?</span>
+            <span class="faq__toggle" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a">
+            <p>Yes. Field mapping, flight planning, disease and weed detection, soil analysis and spray targeting all run on models stored on the drone and the mobile app. Nothing is uploaded and nothing needs to be downloaded mid-job.</p>
+          </div>
+        </div>
+
+        <div class="faq__item reveal">
+          <button class="faq__q" aria-expanded="false">
+            <span>How does the drone find its way around the farm on its own?</span>
+            <span class="faq__toggle" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a">
+            <p>You mark the field boundary once in the app. AgroDrone Pro plans a coverage route inside that boundary, flies it, and adjusts on the fly for wind and remaining battery before returning to its dock.</p>
+          </div>
+        </div>
+
+        <div class="faq__item reveal">
+          <button class="faq__q" aria-expanded="false">
+            <span>What happens when the spray tank runs out mid-job?</span>
+            <span class="faq__toggle" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a">
+            <p>The drone returns to its dock on its own, refills the tank and tops up its charge, then heads back out to finish the flagged zones — no one needs to carry a tank across the field.</p>
+          </div>
+        </div>
+
+        <div class="faq__item reveal">
+          <button class="faq__q" aria-expanded="false">
+            <span>How accurate is the disease and weed detection?</span>
+            <span class="faq__toggle" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a">
+            <p>The onboard models are trained on a wide range of crops and regional weed species, and results are laid over your field map row by row so you can confirm any flag before treatment goes out.</p>
+          </div>
+        </div>
+
+        <div class="faq__item reveal">
+          <button class="faq__q" aria-expanded="false">
+            <span>What size of farm is AgroDrone Pro suited for?</span>
+            <span class="faq__toggle" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a">
+            <p>It's built for row-crop and orchard operations from a few hectares up to large multi-block farms — the app supports multiple mapped fields and saved flight routes per block.</p>
+          </div>
+        </div>
+
+        <div class="faq__item reveal">
+          <button class="faq__q" aria-expanded="false">
+            <span>Do I need any special training to operate it?</span>
+            <span class="faq__toggle" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a">
+            <p>No piloting experience is required. Mapping a field, launching a scan and dispatching a spray run are each a single command in the app — the drone handles takeoff, routing and landing itself.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="cta" id="cta">
+    <div class="cta__rows" aria-hidden="true"></div>
+    <div class="wrap cta__inner">
+      <p class="eyebrow eyebrow--onlight">Ready when your fields are</p>
+      <h2 class="cta__title">Put a second pair of eyes<br>over every row.</h2>
+      <p class="cta__desc">Talk to the team about bringing AgroDrone Pro to your farm — mapping, scanning and spraying, without ever needing a signal.</p>
+      <form class="cta__form" id="ctaForm">
+        <input type="text" placeholder="Full name" required aria-label="Full name">
+        <input type="email" placeholder="Email address" required aria-label="Email address">
+        <button type="submit" class="btn btn--onlight">Get in touch</button>
+      </form>
+      <p class="cta__note" id="ctaNote" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a class="nav__brand" href="#top">
+        <svg viewBox="0 0 40 40" class="nav__mark" aria-hidden="true">
+          <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M20 8 L20 32 M8 20 L32 20" stroke="currentColor" stroke-width="2"/>
+          <circle cx="20" cy="20" r="5" fill="currentColor"/>
+        </svg>
+        <span>AGRODRONE <em>PRO</em></span>
+      </a>
+      <p>Autonomous scanning and spraying for row-crop and orchard farms — built to run with or without a signal.</p>
+      <div class="footer__social">
+        <a href="#" aria-label="Twitter / X"><svg viewBox="0 0 24 24" class="icon icon--sm"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="0" fill="none"/><path d="M3.5 4h4.2l4.1 5.6L16.9 4H20l-6.4 7.6L20.6 20h-4.2l-4.6-6.2L6.2 20H3l6.9-8.1L3.5 4Z" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" class="icon icon--sm"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 10v7M7 7v.01M11 17v-4.5c0-1.5 1-2.5 2.5-2.5S16 11 16 12.5V17M11 10v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" class="icon icon--sm"><rect x="2.5" y="6" width="19" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.5l6 2.5-6 2.5v-5Z" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer__col">
+      <h4>Product</h4>
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Company</h4>
+      <a href="#team">Team</a>
+      <a href="#cta">Contact</a>
+      <a href="#top">Careers</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Get in touch</h4>
+      <a href="mailto:hello@agrodronepro.com">hello@agrodronepro.com</a>
+      <a href="#cta">Get in touch</a>
+    </div>
+  </div>
+  <div class="wrap footer__bottom">
+    <span>© <span id="year"></span> AgroDrone Pro. All rights reserved.</span>
+    <span>Designed for fields, not offices.</span>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
