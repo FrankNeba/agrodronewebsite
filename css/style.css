@@ -279,6 +279,12 @@ button{ font-family:inherit; cursor:pointer; }
 .rotor{ animation:spin 0.7s linear infinite; transform-box:fill-box; }
 @keyframes spin{ to{ transform:rotate(360deg); } }
 
+/* Video inside scanframe (hero) */
+.scanframe__video{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; z-index:0; display:block;
+}
+
 .spray-drop{ stroke:var(--leaf-2); stroke-width:2.4; stroke-linecap:round; fill:none; opacity:0; animation:spray 2.2s ease-in-out infinite; }
 .drone-spray path:nth-child(1){ animation-delay:0s; }
 .drone-spray path:nth-child(2){ animation-delay:.25s; }
@@ -335,11 +341,10 @@ button{ font-family:inherit; cursor:pointer; }
   to{ transform:translateX(-50%); }
 }
 
-/* Field gallery */
 .gallery__grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  grid-auto-rows:220px;
+  grid-auto-rows:auto;
   gap:16px;
 }
 .gallery__item{
@@ -349,6 +354,7 @@ button{ font-family:inherit; cursor:pointer; }
   overflow:hidden;
   border:1px solid var(--line);
   background:var(--forest-2);
+  aspect-ratio:1/1;
 }
 .gallery__item--wide{ grid-column:span 2; }
 .gallery__item img{
