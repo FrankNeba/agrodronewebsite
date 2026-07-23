@@ -72,3 +72,48 @@ window.addEventListener('scroll', () => {
     nav.style.boxShadow = 'none';
   }
 });
+
+// ===== Demo Video Click-to-Play =====
+const demoPlayer = document.getElementById('demoPlayer');
+const demoVideo = document.getElementById('demoVideo');
+const demoOverlay = document.getElementById('demoOverlay');
+const demoStatus = document.getElementById('demoStatus');
+
+if (demoVideo && demoOverlay && demoPlayer) {
+  function startDemoVideo() {
+    if (demoVideo.paused) {
+      demoVideo.play().then(() => {
+        demoPlayer.classList.add('is-playing');
+        demoVideo.controls = true;
+        if (demoStatus) demoStatus.textContent = 'PLAYING DEMO';
+      }).catch(err => {
+        console.error('Error playing demo video:', err);
+      });
+    }
+  }
+
+  demoOverlay.addEventListener('click', startDemoVideo);
+
+  demoVideo.addEventListener('play', () => {
+    demoPlayer.classList.add('is-playing');
+    demoVideo.controls = true;
+    if (demoStatus) demoStatus.textContent = 'PLAYING DEMO';
+  });
+
+  demoVideo.addEventListener('pause', () => {
+    if (demoVideo.ended) {
+      demoPlayer.classList.remove('is-playing');
+      demoVideo.controls = false;
+      if (demoStatus) demoStatus.textContent = 'REPLAY DEMO';
+    } else {
+      if (demoStatus) demoStatus.textContent = 'PAUSED';
+    }
+  });
+
+  demoVideo.addEventListener('ended', () => {
+    demoPlayer.classList.remove('is-playing');
+    demoVideo.controls = false;
+    if (demoStatus) demoStatus.textContent = 'DEMO FINISHED — CLICK TO REPLAY';
+  });
+}
+
